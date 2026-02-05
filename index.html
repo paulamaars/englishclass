@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Class | Secondary School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Indie+Flower&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COLOR (ESTILO PASTEL) --- */
+        :root {
+            --bg-color: #FDFBF7; /* Crema suave */
+            --primary: #A0C4FF;  /* Azul pastel */
+            --secondary: #FFADAD; /* Rojo suave/Coral */
+            --accent: #FDFFB6;   /* Amarillo pastel */
+            --green: #CAFFBF;    /* Verde pastel */
+            --text-dark: #2D3436;
+            --text-light: #636E72;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            font-family: 'Indie Flower', cursive; /* Toque manuscrito */
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- BOTÓN CLASSROOM (Destacado) --- */
+        .classroom-btn {
+            background-color: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+
+        .classroom-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff9999;
+        }
+
+        /* --- HEADER / PORTADA --- */
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #eef5ff 100%);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 60px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- TABLÓN DE ANUNCIOS (Sticky Notes) --- */
+        .notice-board {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            background-color: #fff5f5; /* Fondo rosita muy suave */
+        }
+
+        .note {
+            background-color: var(--accent);
+            padding: 20px;
+            width: 250px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.1rem;
+        }
+
+        .note:nth-child(even) {
+            background-color: var(--primary);
+            color: white;
+            transform: rotate(2deg);
+        }
+
+        .note:hover {
+            transform: scale(1.1) rotate(0deg);
+            z-index: 10;
+        }
+
+        /* --- READING CORNER --- */
+        .reading-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .book-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--green);
+        }
+
+        .book-header {
+            background-color: var(--green);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .book-body {
+            padding: 20px;
+        }
+
+        .upload-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: 2px dashed var(--text-light);
+            background: none;
+            cursor: pointer;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        /* --- RECURSOS (Tabla) --- */
+        .resources-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .resources-table th, .resources-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .resources-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .download-icon {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* --- HORARIO (Simple Table) --- */
+        .schedule-container {
+            overflow-x: auto;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        
+        .schedule-table th {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 10px;
+        }
+        
+        .schedule-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            background: var(--white);
+        }
+
+        /* --- GAMIFICACIÓN --- */
+        .games-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .game-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            width: 200px;
+            border-bottom: 5px solid var(--secondary);
+            transition: margin-top 0.3s;
+        }
+
+        .game-card:hover {
+            margin-top: -10px;
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- CONTACTO & FOOTER --- */
+        .contact-section {
+            background-color: var(--text-dark);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: white;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button[type="submit"] {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        footer {
+            background-color: #222;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* --- MEDIA QUERY (MÓVIL) --- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+                font-size: 0.9rem;
+            }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Ms./Mr. Teacher's English</div>
+        <div class="nav-links">
+            <a href="#notices">Tablón</a>
+            <a href="#reading">Reading Corner</a>
+            <a href="#resources">Downloads</a>
+            <a href="#games">Games</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="https://classroom.google.com" target="_blank" class="classroom-btn">Go to Classroom</a>
+    </nav>
+
+    <header>
+        <h1>Welcome to English Class! 🇬🇧🇺🇸</h1>
+        <p>Learn, practice, and have fun. Check the board for latest news.</p>
+        <a href="#resources" style="text-decoration: underline; color: var(--secondary);">Go to resources ↓</a>
+    </header>
+
+    <section id="notices" class="notice-board">
+        <div class="note">
+            📌 <strong>Exam Alert:</strong><br>
+            Irregular Verbs Test next Friday! Don't forget to study the list.
+        </div>
+        <div class="note">
+            📢 <strong>Homework:</strong><br>
+            Watch the video about "Conditionals" in Classroom.
+        </div>
+        <div class="note">
+            🎉 <strong>School Trip:</strong><br>
+            Bring the signed authorization for the theater play by Wednesday.
+        </div>
+    </section>
+
+    <section id="reading">
+        <h2 class="section-title">📚 The Reading Corner</h2>
+        <p style="text-align: center; margin-bottom: 30px;">This month's book club picks. Upload your reviews here!</p>
+        
+        <div class="reading-grid">
+            <div class="book-card">
+                <div class="book-header">📖 Harry Potter (Ch. 1-3)</div>
+                <div class="book-body">
+                    <p><strong>Task:</strong> Write 3 adjectives for each character.</p>
+                    <p><strong>Deadline:</strong> Oct 15th</p>
+                    <button class="upload-btn">📂 Upload Summary</button>
+                </div>
+            </div>
+
+            <div class="book-card" style="border-color: var(--secondary);">
+                <div class="book-header" style="background-color: var(--secondary); color: white;">🕵️ Sherlock Holmes</div>
+                <div class="book-body">
+                    <p><strong>Task:</strong> Who is the suspect? Create a theory.</p>
+                    <p><strong>Deadline:</strong> Oct 22nd</p>
+                    <button class="upload-btn">📂 Upload Theory</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resources">
+        <h2 class="section-title">📂 Downloads & Resources</h2>
+        <table class="resources-table">
+            <thead>
+                <tr>
+                    <th>Topic / Unit</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Unit 1: Present Perfect</td>
+                    <td>Grammar explanation and exercises PDF</td>
+                    <td><a href="#" class="download-icon">Download PDF ⬇</a></td>
+                </tr>
+                <tr>
+                    <td>Vocabulary List</td>
+                    <td>Food and Restaurants vocabulary</td>
+                    <td><a href="#" class="download-icon">Download PDF ⬇</a></td>
+                </tr>
+                <tr>
+                    <td>Speaking Rubric</td>
+                    <td>How I evaluate your oral exams</td>
+                    <td><a href="#" class="download-icon">Download PDF ⬇</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="schedule">
+        <h2 class="section-title">📅 Weekly Schedule</h2>
+        <div class="schedule-container">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>09:00 - 10:00</td>
+                        <td>Grammar</td>
+                        <td>Reading</td>
+                        <td><strong>Speaking Lab</strong></td>
+                        <td>Grammar</td>
+                        <td>Vocabulary Game</td>
+                    </tr>
+                    <tr>
+                        <td>10:00 - 11:00</td>
+                        <td>-</td>
+                        <td>Writing Workshop</td>
+                        <td>-</td>
+                        <td>Listening</td>
+                        <td><strong>Quiz</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="games" style="background-color: #f9f9f9;">
+        <h2 class="section-title">🎮 Gamification Zone</h2>
+        <div class="games-grid">
+            <div class="game-card">
+                <div class="game-icon">🦉</div>
+                <h3>Duolingo</h3>
+                <p>Practice 5 mins a day for extra points.</p>
+            </div>
+            <div class="game-card">
+                <div class="game-icon">❓</div>
+                <h3>Kahoot!</h3>
+                <p>Review for the exam with this quiz.</p>
+            </div>
+            <div class="game-card">
+                <div class="game-icon">🔤</div>
+                <h3>Wordle</h3>
+                <p>Guess the daily English word.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2 class="section-title" style="color: white; border-color: white;">✉️ Contact Teacher</h2>
+        <p>Have a question about homework or grades? Send me a message!</p>
+        <br>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message or Question..."></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 English Class Website. Created for my awesome students.</p>
+    </footer>
+
+</body>
+</html>
